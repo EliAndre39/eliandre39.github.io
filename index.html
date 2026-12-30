@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elias Andreoli</title>
+<meta name="description" content="Elias Andreoli, robotics master’s student at ETH Zurich. A racing game drawn by a neural network, and simulated robot hands that play the notes you press. Both run in your browser.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="Elias Andreoli">
+<meta property="og:description" content="World models and robot learning at ETH Zurich. Two projects to try in your browser.">
+<meta property="og:image" content="assets/piano-above.jpg">
+<link rel="icon" href="assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<header class="stage"><div class="in">
+  <div class="top">
+    <a href="./">Elias Andreoli</a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#studies">Studies</a><a href="#teaching">Teaching</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="hello">
+    <div>
+      <h1>Elias Andreoli</h1>
+      <p class="lead">I’m a robotics master’s student at ETH Zurich, working on robot learning and world models.</p>
+      <div class="row"><a class="btn" href="Elias-Andreoli-CV.pdf">CV</a><a class="btn line" href="https://github.com/EliAndre39">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/elias-andreoli-713ba4252/">LinkedIn</a><a class="btn line" href="mailto:elias.andreoli@gmail.com">Email</a></div>
+    </div>
+    <img src="assets/elias.jpg" width="620" height="620" alt="Elias Andreoli on a rooftop above Zurich">
+  </div>
+  <h2 id="projects">Projects</h2>
+  <div class="trio">
+    <article>
+      <a href="dream-lap/" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline poster="assets/dream-lap.jpg" src="assets/dream-lap.mp4"></video></a>
+      <h3><a href="dream-lap/">Dream Lap</a></h3>
+      <p>I trained a neural network to draw a racing game. After practising in it, my AI driver finished 13 of 15 laps in the original game, up from 0.</p>
+      <div class="row"><a class="btn" href="dream-lap/" aria-label="Try Dream Lap">Try it</a><a class="btn line" href="https://github.com/EliAndre39/dream-lap" aria-label="Code of Dream Lap">Code</a></div>
+    </article>
+    <article>
+      <a href="piano/" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline poster="assets/piano-tall.jpg" src="assets/piano-tall.mp4"></video></a>
+      <h3><a href="piano/">Live Piano</a></h3>
+      <p>I trained two simulated robot hands to play the notes you press.</p>
+      <div class="row"><a class="btn" href="piano/" aria-label="Try Live Piano">Try it</a><a class="btn line" href="https://github.com/EliAndre39/live-piano" aria-label="Code of Live Piano">Code</a></div>
+    </article>
+  </div>
+</div></header>
+
+<main>
+<section id="studies"><div class="in">
+  <h2>Studies</h2>
+  <p>I’m doing my master’s in Robotics, Systems and Control at ETH Zurich, where I also did my bachelor’s in Mechanical Engineering.</p>
+  <div class="learn">
+    <article>
+      <img src="assets/study-ai.jpg?v=2" width="1200" height="800" loading="lazy" alt="From left to right, coloured noise turns into a racing car on a track">
+      <h3>AI</h3>
+      <p class="soft">Machine learning and reasoning under uncertainty</p>
+    </article>
+    <article>
+      <img src="assets/study-control.jpg" width="1200" height="800" loading="lazy" alt="A cart on a rail swings two connected poles from hanging down to standing upright">
+      <h3>Control</h3>
+      <p class="soft">Optimal, computational and feedback control</p>
+    </article>
+    <article>
+      <img src="assets/study-robotics.jpg" width="1200" height="800" loading="lazy" alt="A robot arm next to a wall, with thin lines for its search and a blue line for the path it found">
+      <h3>Robotics</h3>
+      <p class="soft">Motion planning, robot dynamics and embedded systems</p>
+    </article>
+    <article>
+      <img src="assets/study-vision.jpg" width="1200" height="800" loading="lazy" alt="A 3D model of a flat rebuilt from pictures, with the path of the camera and three of its pictures">
+      <h3>Computer vision</h3>
+      <p class="soft">Understanding scenes from images</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="teaching"><div class="in two">
+  <div>
+    <h2>Teaching</h2>
+    <p>As a teaching assistant at ETH Zurich, I led exercise sessions from February 2024 to August 2026.</p>
+  </div>
+  <dl class="courses">
+    <div><dt>Mechanics II</dt><dd>Solid bodies under load</dd></div>
+    <div><dt>Analysis III</dt><dd>Partial differential equations</dd></div>
+    <div><dt>Stochastics and Machine Learning</dt><dd>Probability and learning from data</dd></div>
+    <div><dt>Control Systems II</dt><dd>Controlling systems with several inputs and outputs</dd></div>
+  </dl>
+</div></section>
+
+<section id="experience"><div class="in">
+  <h2>Experience</h2>
+  <ul class="jobs">
+    <li><time>Since September 2026</time><div><h3>Physical AI Intern, MESH</h3></div></li>
+    <li><time>September 2025 to August 2026</time><div><h3>Robot learning, ETH Robotics Club</h3><p>Built teleoperation and data collection for robots with two arms. Worked on fine-tuning and testing policies such as π0.5 and SmolVLA, on tasks like picking up objects and folding towels.</p></div></li>
+    <li><time>July 2024 to June 2025</time><div><h3>Control engineer, Swissloop Tunneling</h3><p>Wrote ROS 2 state estimation and control software for a tunnel boring machine prototype.</p></div></li>
+    <li><time>September 2023 to July 2024</time><div><h3>Software engineer, ARIS</h3><p>Built software that records sensor data in real time during liquid rocket engine tests.</p></div></li>
+  </ul>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+  <div><h2>Get in touch</h2><a href="mailto:elias.andreoli@gmail.com">elias.andreoli@gmail.com</a></div>
+  <div class="row"><a class="btn line" href="Elias-Andreoli-CV.pdf">CV</a><a class="btn line" href="https://github.com/EliAndre39">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/elias-andreoli-713ba4252/">LinkedIn</a></div>
+</div></footer>
+
+<script src="clips.js"></script>
+</body>
+</html>

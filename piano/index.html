@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Piano, by Elias Andreoli</title>
+<meta name="description" content="Two simulated robot hands play the notes you press a moment later, in your browser. No recording: a neural network moves the fingers and the physics runs on your computer.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="Live Piano">
+<meta property="og:description" content="Press a key and two simulated robot hands play it, half a second or a second later.">
+<meta property="og:image" content="../assets/piano-above.jpg">
+<link rel="icon" href="../assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="stage"><div class="in">
+  <div class="top">
+    <a href="../">Elias Andreoli</a>
+    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="https://github.com/EliAndre39/live-piano">Code</a><a href="../Elias-Andreoli-CV.pdf">CV</a><a href="#contact">Contact</a></nav>
+  </div>
+  <h1>Live Piano</h1>
+  <p class="lead">Press a key and two simulated robot hands play it, half a second or a second later.</p>
+  <div class="screen" style="--ar:1280/752">
+    <canvas id="stage" tabindex="0" aria-label="Two robot hands at a piano, seen from above. A second keyboard at the top is yours to play."></canvas>
+    <video id="preview" autoplay muted loop playsinline poster="../assets/piano-above.jpg" src="../assets/piano-above.mp4" aria-label="Recording of the hands playing Für Elise"></video>
+    <div class="cover" id="cover"><button class="btn" id="go">Start</button><progress id="bar" max="1" value="0" hidden aria-label="Loading"></progress><span id="hint">Loads about 11 MB once. Sound is on.</span></div>
+  </div>
+  <div class="hud" id="songs" role="group" aria-label="Pieces">
+    <button data-song="Beethoven, Für Elise">Für Elise</button><button data-song="Bach, Prelude in C">Prelude in C</button><button data-song="Beethoven, Ode to Joy">Ode to Joy</button><button data-song="Mozart, Turkish March">Turkish March</button><button data-song="Petzold, Minuet in G">Minuet in G</button><button data-song="Satie, Gymnopédie No. 1">Gymnopédie</button><button data-song="random">Random notes</button>
+  </div>
+  <div class="hud">
+    <label for="view">View <select id="view"><option value="0">From above</option><option value="1">From the front</option></select></label>
+    <label for="delay">Delay <select id="delay"><option value="10">0.5 s</option><option value="20" selected>1 s</option></select></label>
+    <label for="vol">Volume <input type="range" id="vol" min="0" max="100" value="70"></label>
+    <span id="status" class="soft" role="status"></span>
+    <span class="read"><span>On time <b id="hit">–</b></span><span>Wrong keys <b id="wrong">–</b></span></span>
+  </div>
+  <div class="help">
+    <p>Pick a piece, click the piano keys, or use your keyboard: <kbd>A</kbd> to <kbd>L</kbd> are white keys, the row above has the black ones. <kbd>←</kbd> <kbd>→</kbd> change the octave.</p>
+    <p>Gold is the left hand, blue the right. You hear only the keys the hands really push down.</p>
+  </div>
+</div></header>
+
+<main>
+<section><div class="in">
+  <h2>Does it hit the right key on time?</h2>
+  <p>On time means within 0.1 seconds. None of the pieces were in the training.</p>
+  <div class="bars fig"><div class="me" style="--w:92.6%"><span>Six pieces, 1 s delay</span><i></i><b>410 of 443</b></div><div class="me" style="--w:95.5%"><span>Test notes and chords, 0.5 s delay</span><i></i><b>791 of 828</b></div></div>
+</div></section>
+
+<section><div class="in">
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li><img src="light.jpg" width="768" height="512" alt="Glowing notes leave the small keyboard at the top" loading="lazy"><h3>Note timing</h3><p>A moving marker shows when each note is due.</p></li>
+    <li><img src="plan.jpg" width="768" height="512" alt="Glowing notes with finger numbers" loading="lazy"><h3>Finger assignment</h3><p>The planner assigns each note to a hand and finger while keeping the hands apart.</p></li>
+    <li><img src="move.jpg" width="768" height="512" alt="Two robot hands seen from the front" loading="lazy"><h3>Motor control</h3><p>A neural network uses upcoming notes and the hand’s current state to set 22 motor targets per hand.</p></li>
+    <li><img src="press.jpg" width="768" height="512" alt="Two fingers hold down glowing keys" loading="lazy"><h3>Sound</h3><p>The demo plays a sound when a simulated piano key goes down.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="in cols">
+  <div>
+    <h2>How I made it</h2>
+    <p>I trained 4,096 simulated hands at once on random notes, for 25 minutes on one RTX 4080. They never practised a real piece. A second network learned to copy them and runs in your browser. The hands slide on rails and have no arms.</p>
+    <p>It builds on <a href="https://kzakka.com/robopianist/">RoboPianist</a>, <a href="https://rp1m.github.io/">RP1M</a> and <a href="https://arxiv.org/abs/2511.02504">OmniPianist</a>.</p>
+  </div>
+  <div>
+    <h2 id="credits">Credits</h2>
+    <p class="small">Physics: <a href="https://github.com/google-deepmind/mujoco">MuJoCo</a> by Google DeepMind (Apache 2.0). Shadow Hand model: <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a> (Apache 2.0, Shadow Robot Company). The pieces are simplified and in the public domain. <a href="../licences.txt">Licences</a></p>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>Other project</h2>
+  <div class="more">
+    <a href="../dream-lap/"><video autoplay muted loop playsinline poster="../assets/dream-lap.jpg" src="../assets/dream-lap.mp4" aria-hidden="true"></video><h3>Dream Lap</h3></a>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+  <div><h2>Get in touch</h2><a href="mailto:elias.andreoli@gmail.com">elias.andreoli@gmail.com</a></div>
+  <div class="row"><a class="btn line" href="../">Home</a><a class="btn line" href="https://github.com/EliAndre39/live-piano">Code</a><a class="btn line" href="https://www.linkedin.com/in/elias-andreoli-713ba4252/">LinkedIn</a></div>
+</div></footer>
+
+<script type="module" src="piano.js?v=5"></script>
+</body>
+</html>
